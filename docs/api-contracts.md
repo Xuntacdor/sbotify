@@ -19,10 +19,10 @@ class Stft {
   List<SpectralFrame> process(Float32List samples);
   void reset();
 }
-
-int frequencyToMidi(double hz);
-double midiToFrequency(int midi);
 ```
+
+Pitch <-> frequency conversion lives in `music_score` (`frequencyToMidi`,
+`midiToFrequency`, `centsOffPitch`) so every package shares one implementation.
 
 ## audio_capture
 
