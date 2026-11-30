@@ -169,6 +169,28 @@ class MusicScore {
     return best;
   }
 
+  MusicScore copyWith({
+    String? title,
+    String? composer,
+    double? tempo,
+    MusicTimeSignature? timeSignature,
+    KeySignature? keySignature,
+    List<ScorePart>? parts,
+    ScoreFormat? format,
+    String? sourcePath,
+  }) {
+    return MusicScore(
+      title: title ?? this.title,
+      composer: composer ?? this.composer,
+      tempo: tempo ?? this.tempo,
+      timeSignature: timeSignature ?? this.timeSignature,
+      keySignature: keySignature ?? this.keySignature,
+      parts: parts ?? this.parts,
+      format: format ?? this.format,
+      sourcePath: sourcePath ?? this.sourcePath,
+    );
+  }
+
   @override
   String toString() =>
       'MusicScore($title, $parts parts, ${steps.length} steps, '
