@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:sbotify/main.dart';
+import 'package:sbotify/app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('starts on the library with an empty score list', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: SbotifyApp()));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Library'), findsWidgets);
+    expect(find.text('No scores yet'), findsOneWidget);
+    expect(find.text('Piano'), findsWidgets);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('changes the practice instrument', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: SbotifyApp()));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Change'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose your instrument'), findsOneWidget);
+
+    await tester.tap(find.text('Violin'));
+    await tester.pumpAndSettle();
+    expect(find.text('Violin'), findsWidgets);
+  });
+
+  testWidgets('navigates between library, history and settings', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: SbotifyApp()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing practised yet'), findsOneWidget);
+
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Works offline'), findsOneWidget);
+    expect(find.byIcon(Icons.offline_bolt_outlined), findsOneWidget);
   });
 }
