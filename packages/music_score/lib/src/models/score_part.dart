@@ -14,6 +14,7 @@ class ScorePart {
     required List<ScoreMeasure> measures,
     this.instrument = 'piano',
     this.midiProgram,
+    this.transpositionSemitones = 0,
   }) : measures = List<ScoreMeasure>.unmodifiable(measures),
        notes = _flatten(measures),
        soundingNotes = _sounding(measures);
@@ -26,6 +27,9 @@ class ScorePart {
 
   /// General MIDI program number when available.
   final int? midiProgram;
+
+  /// Written-to-sounding transposition in semitones read from the score.
+  final int transpositionSemitones;
 
   final List<ScoreMeasure> measures;
 
@@ -42,7 +46,9 @@ class ScorePart {
       List<ScoreNote>.unmodifiable(
         measures
             .expand((measure) => measure.notes)
-            .where((note) => !note.isRest),
+            .where(
+              (note) => !note.isRest && !note.isTieContinuation,
+            ),
       );
 
   double get startBeat => measures.isEmpty ? 0 : measures.first.startBeat;

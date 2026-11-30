@@ -90,6 +90,14 @@ class MusicScore {
 
   bool get isNotEmpty => !isEmpty;
 
+  /// True when the score contains written-to-sounding transposition, either
+  /// declared by a `<transpose>` element or present on individual notes.
+  bool get hasTransposition => parts.any(
+    (part) =>
+        part.transpositionSemitones != 0 ||
+        part.soundingNotes.any((note) => note.isTransposed),
+  );
+
   /// Flattened notes and rests of all parts.
   List<ScoreNote> get notes =>
       List<ScoreNote>.unmodifiable(parts.expand((part) => part.notes));
