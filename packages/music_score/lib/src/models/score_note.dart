@@ -19,6 +19,7 @@ class ScoreNote {
     required this.durationBeats,
     required this.measureNumber,
     this.pitch,
+    this.soundingMidi,
     this.velocity = 80,
     this.partId = '',
     this.voice = 1,
@@ -27,6 +28,7 @@ class ScoreNote {
     this.dots = 0,
     this.tieStart = false,
     this.tieStop = false,
+    this.isTieContinuation = false,
     this.isGrace = false,
     this.isChordTone = false,
     this.accidentalOverride,
@@ -47,10 +49,18 @@ class ScoreNote {
   /// Sounding pitch. `null` for rests.
   final Pitch? pitch;
 
-  /// MIDI number, or `null` for rests.
-  int? get midi => pitch?.midi;
+  /// Sounding MIDI number when it differs from the written pitch (transposing
+  /// instruments such as guitar, double bass or clarinet). Falls back to the
+  /// written pitch's MIDI number.
+  final int? soundingMidi;
+
+  /// MIDI number used for matching, or `null` for rests.
+  int? get midi => soundingMidi ?? pitch?.midi;
 
   bool get isRest => pitch == null;
+
+  /// True when the written and sounding pitches differ.
+  bool get isTransposed => soundingMidi != null && soundingMidi != pitch?.midi;
 
   /// MIDI velocity 1…127.
   final int velocity;
@@ -65,8 +75,12 @@ class ScoreNote {
   final bool tieStart;
 
   /// True when this note continues a tie chain and was merged into the note
-  /// that started it (informational only).
+  /// that started it (kept for rendering, excluded from the timeline).
   final bool tieStop;
+
+  /// True when this is a continuation of a tie started earlier. Such notes are
+  /// drawn but never expected as a new onset by the follower.
+  final bool isTieContinuation;
 
   final bool isGrace;
 
@@ -101,6 +115,7 @@ class ScoreNote {
     double? durationBeats,
     int? measureNumber,
     Pitch? pitch,
+    int? soundingMidi,
     int? velocity,
     String? partId,
     int? voice,
@@ -109,6 +124,7 @@ class ScoreNote {
     int? dots,
     bool? tieStart,
     bool? tieStop,
+    bool? isTieContinuation,
     bool? isGrace,
     bool? isChordTone,
     int? accidentalOverride,
@@ -119,6 +135,7 @@ class ScoreNote {
       durationBeats: durationBeats ?? this.durationBeats,
       measureNumber: measureNumber ?? this.measureNumber,
       pitch: pitch ?? this.pitch,
+      soundingMidi: soundingMidi ?? this.soundingMidi,
       velocity: velocity ?? this.velocity,
       partId: partId ?? this.partId,
       voice: voice ?? this.voice,
@@ -127,6 +144,7 @@ class ScoreNote {
       dots: dots ?? this.dots,
       tieStart: tieStart ?? this.tieStart,
       tieStop: tieStop ?? this.tieStop,
+      isTieContinuation: isTieContinuation ?? this.isTieContinuation,
       isGrace: isGrace ?? this.isGrace,
       isChordTone: isChordTone ?? this.isChordTone,
       accidentalOverride: accidentalOverride ?? this.accidentalOverride,

@@ -41,7 +41,7 @@ into alignment results.
 | State | Riverpod |
 | Microphone | record (PCM16 stream) |
 | DSP | fftea (FFT/STFT), custom ring buffer + YIN |
-| MusicXML | music_xml + own domain model |
+| MusicXML | custom timeline parser on `package:xml` (see decision below) |
 | MIDI | custom Standard MIDI File parser |
 | Rendering | Flutter staff renderer behind a `ScoreRenderer` interface |
 | ML | replacement point: `PitchDetectionEngine` (Basic Pitch / ONNX / TFLite later) |

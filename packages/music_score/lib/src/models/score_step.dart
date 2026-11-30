@@ -48,7 +48,7 @@ class ScoreStep {
 List<ScoreStep> buildScoreSteps(Iterable<ScoreNote> notes) {
   final groups = <int, List<ScoreNote>>{};
   for (final note in notes) {
-    if (note.isRest || note.isGrace) continue;
+    if (note.isRest || note.isGrace || note.isTieContinuation) continue;
     final key = (note.startBeat * 1000000).round();
     groups.putIfAbsent(key, () => <ScoreNote>[]).add(note);
   }

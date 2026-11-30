@@ -105,6 +105,14 @@ detection strategy: YIN for monophonic instruments, harmonic-aware multi-pitch d
 for piano/guitar. The engine interface keeps Basic Pitch / ONNX / TFLite replaceable
 without touching the follower.
 
+### MusicXML timing
+
+`music_xml` was evaluated but stores note positions in seconds, which cannot be
+converted back to absolute beats once the tempo changes mid-piece. The parser therefore
+walks the partwise timeline directly with an explicit `divisions` cursor, applies
+`backup`/`forward`, and stores absolute quarter-note onsets. Tempo changes only affect
+playback duration, never alignment positions.
+
 ### Sheet rendering
 
 The MVP ships a deterministic Flutter staff renderer with a stable
