@@ -1,0 +1,21 @@
+name: audio_capture
+description: Microphone, WAV replay and fake audio capture sources.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  audio_dsp:
+    path: ../audio_dsp
+  flutter:
+    sdk: flutter
+  meta: ^1.16.0
+  record: ^7.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.0.0
