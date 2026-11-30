@@ -10,5 +10,7 @@ export 'src/models/score_step.dart';
 export 'src/models/time_signature.dart';
 export 'src/parsers/midi_parser.dart';
 export 'src/parsers/musicxml_parser.dart';
+export 'src/parsers/score_importer.dart';
 export 'src/parsers/score_parser.dart';
+
 
