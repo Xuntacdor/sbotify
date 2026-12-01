@@ -7,7 +7,7 @@
 | M1 — Audio recognition | Capture → DSP → pitch → note events, live debug screen | implemented |
 | M2 — Sheet rendering | MusicXML/MIDI import, domain model, staff rendering, note mapping | implemented |
 | M3 — Score following | Note matching, tempo estimate, online alignment, missed-note detection | implemented |
-| M4 — MVP | Practice UI, results, history, offline storage, Android/iOS configuration | implemented |
+| M4 - MVP | Practice UI with live highlights, results, saved history, demo mode, offline storage, Android/iOS configuration | implemented |
 
 ## 12-week plan mapping
 
@@ -38,6 +38,20 @@
 - [x] Practice history persisted and reviewable
 - [x] Fully offline operation
 - [x] Android and iOS project configuration
+
+## Delivered artefacts
+
+| Area | Location |
+| --- | --- |
+| Parsers and domain model | `packages/music_score` |
+| Audio capture and DSP | `packages/audio_capture`, `packages/audio_dsp` |
+| Pitch detection and tracking | `packages/pitch_detection` |
+| Score following | `packages/score_following` |
+| Practice statistics | `packages/practice_evaluator` |
+| Import, library and storage | `app/lib/src/features/library`, `app/lib/src/data` |
+| Staff rendering | `app/lib/src/features/score_view` |
+| Live practice and demo mode | `app/lib/src/features/practice` |
+| Results and history | `app/lib/src/features/results`, `app/lib/src/features/history` |
 
 ## Next iterations
 
