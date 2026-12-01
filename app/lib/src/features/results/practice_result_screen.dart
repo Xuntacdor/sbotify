@@ -12,6 +12,8 @@ class PracticeResultScreen extends StatelessWidget {
     this.instrumentName,
     this.completed = true,
     this.saveError,
+    this.title = 'Practice result',
+    this.actions = const <Widget>[],
   });
 
   final PracticeSummary summary;
@@ -20,6 +22,11 @@ class PracticeResultScreen extends StatelessWidget {
 
   /// Set when the session could not be written to the local database.
   final String? saveError;
+
+  final String title;
+
+  /// Extra app-bar actions, used by the history detail screen for deletion.
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +39,7 @@ class PracticeResultScreen extends StatelessWidget {
         : scheme.error;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Practice result')),
+      appBar: AppBar(title: Text(title), actions: actions),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
