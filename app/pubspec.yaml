@@ -30,6 +30,7 @@ dependencies:
   path: ^1.9.1
   uuid: ^4.6.0
   intl: ^0.20.2
+  file_picker: ^13.4.1
 
 dev_dependencies:
   flutter_test:
