@@ -23,11 +23,20 @@ dependencies:
     path: ../packages/practice_evaluator
   score_following:
     path: ../packages/score_following
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  sqlite3: ^3.5.2
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  uuid: ^4.6.0
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  drift_dev: ^2.35.3
+  build_runner: ^2.15.1
 
 flutter:
   uses-material-design: true
