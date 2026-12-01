@@ -7,6 +7,7 @@ import '../../data/providers.dart';
 import '../../state/instrument_provider.dart';
 import '../../widgets/empty_state.dart';
 import '../instrument/instrument_picker.dart';
+import '../score_view/score_preview_screen.dart';
 import 'library_providers.dart';
 import 'score_import_service.dart';
 
@@ -139,6 +140,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       isScrollControlled: true,
       builder: (context) {
         final scheme = Theme.of(context).colorScheme;
+        final navigator = Navigator.of(context);
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
@@ -192,6 +194,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
+                ),
+                const SizedBox(height: 18),
+                FilledButton.tonalIcon(
+                  onPressed: () {
+                    navigator.pop();
+                    navigator.push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => ScorePreviewScreen(
+                          scoreId: score.id,
+                          title: score.title,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.visibility_outlined),
+                  label: const Text('Preview score'),
                 ),
                 const SizedBox(height: 16),
                 Text(
