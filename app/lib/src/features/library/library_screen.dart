@@ -7,6 +7,7 @@ import '../../data/providers.dart';
 import '../../state/instrument_provider.dart';
 import '../../widgets/empty_state.dart';
 import '../instrument/instrument_picker.dart';
+import '../practice/practice_screen.dart';
 import '../score_view/score_preview_screen.dart';
 import 'library_providers.dart';
 import 'score_import_service.dart';
@@ -196,26 +197,61 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                FilledButton.tonalIcon(
+                FilledButton.icon(
                   onPressed: () {
                     navigator.pop();
                     navigator.push(
                       MaterialPageRoute<void>(
-                        builder: (context) => ScorePreviewScreen(
+                        builder: (context) => PracticeScreen(
                           scoreId: score.id,
                           title: score.title,
                         ),
                       ),
                     );
                   },
-                  icon: const Icon(Icons.visibility_outlined),
-                  label: const Text('Preview score'),
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('Practise'),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  'Practice mode arrives with the next milestone: live '
-                  'microphone following and note highlighting.',
-                  style: Theme.of(context).textTheme.bodyMedium,
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          navigator.pop();
+                          navigator.push(
+                            MaterialPageRoute<void>(
+                              builder: (context) => ScorePreviewScreen(
+                                scoreId: score.id,
+                                title: score.title,
+                              ),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.visibility_outlined),
+                        label: const Text('Preview'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          navigator.pop();
+                          navigator.push(
+                            MaterialPageRoute<void>(
+                              builder: (context) => PracticeScreen(
+                                scoreId: score.id,
+                                title: score.title,
+                                demo: true,
+                              ),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.science_outlined),
+                        label: const Text('Try demo'),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

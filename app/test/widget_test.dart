@@ -64,6 +64,37 @@ void main() {
     expect(find.text('2×'), findsOneWidget);
   });
 
+  testWidgets('offers practice, preview and demo actions for a score', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      scores: [
+        StoredScore(
+          id: 'score-1',
+          title: 'Moonlight Sonata',
+          composer: 'L. van Beethoven',
+          format: 'musicXml',
+          tempo: 72,
+          totalBeats: 64,
+          measureCount: 16,
+          partCount: 1,
+          timeSignatureNumerator: 4,
+          timeSignatureDenominator: 4,
+          importedAt: DateTime(2026, 5, 1),
+          practiceCount: 0,
+        ),
+      ],
+    );
+
+    await tester.tap(find.text('Moonlight Sonata'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Practise'), findsOneWidget);
+    expect(find.text('Preview'), findsOneWidget);
+    expect(find.text('Try demo'), findsOneWidget);
+  });
+
   testWidgets('changes the practice instrument', (tester) async {
     await _pumpApp(tester);
 
