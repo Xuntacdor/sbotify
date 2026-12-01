@@ -9,13 +9,14 @@ note, auto-scrolls and reports accuracy afterwards.
 
 MVP success criteria:
 
-- Import MusicXML / MXL.
+- Import MusicXML / MXL and MIDI.
 - Render the score with a note-to-layout mapping.
 - Continuous microphone streaming.
 - Single-note and chord detection within the selected instrument range.
 - Position tracking when the user plays faster or slower than the written tempo.
 - Correct / incorrect / missed note detection.
-- Persisted practice results.
+- Persisted practice results with a measure-by-measure breakdown and history.
+- Demo mode that synthesises the score as tones for devices without a microphone.
 - Runs on real Android and iOS devices.
 - No internet dependency.
 
@@ -67,9 +68,9 @@ Every frame carries a microsecond timestamp aligned to capture time.
 
 YIN for monophonic instruments (violin, flute, saxophone), harmonic-product-spectrum peak
 picking with harmonic suppression for polyphonic instruments (piano, acoustic and electric
-guitar). Note ON/OFF is produced by hysteresis over confidence and amplitude, with a
-minimum note duration and a release timeout. Transposition in the instrument profile maps
-written pitch to sounding MIDI (e.g. guitar sounds an octave below notation).
+guitar). Note ON/OFF is produced by hysteresis over confidence and amplitude, with an
+onset debounce and a release timeout. Transposition in the instrument profile maps written
+pitch to sounding MIDI (e.g. guitar sounds an octave below notation).
 
 ## 6. Score model
 
@@ -81,15 +82,15 @@ backup/forward moves, compressed `.mxl` archives and tempo/time signatures.
 ## 7. Following
 
 Three layers: candidate matching (MIDI equality), temporal alignment (onset order,
-durations, tempo estimate) and position estimation (beam search over score steps).
-Handled cases: correct, wrong, missed (after deadline), repeated notes, slow/fast playing,
-pause, restart from an earlier section.
+durations, tempo estimate) and position estimation (canonical step pointer with a small
+forward-jump search). Handled cases: correct, wrong, missed (after a tempo-derived
+deadline), repeated notes, slow/fast playing and stopping mid-piece.
 
 ## 8. Evaluation
 
 Per-note outcomes (`correct`, `incorrect`, `missed`) are aggregated into accuracy, counts,
-timing error statistics, longest streak and a per-measure heatmap. Sessions are persisted
-with their event log.
+timing error statistics and a per-measure breakdown. Sessions are persisted with their
+event log and can be reviewed or deleted from History.
 
 ## 9. Performance targets
 

@@ -10,8 +10,8 @@ results, and only those results reach Riverpod/Flutter.
 │ Presentation (Flutter)                                                   │
 │  Library · Import · Practice · Results · History                         │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ Application state (Riverpod Notifiers)                                   │
-│  selectedInstrument · practiceSession · practiceResult                   │
+│ Application state (Riverpod + local ValueNotifier)                       │
+│  selectedInstrument · library/history · practice take state              │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ Domain engines                                                           │
 │  ScoreFollowingEngine ── PracticeEvaluator ── ScoreTimeline              │
@@ -65,12 +65,16 @@ NoteEventTracker (hysteresis, debounce) ──► NoteOn / NoteOff events
         ▼
 ScoreFollowingEngine (match, estimate tempo, move position)
         ▼
-AlignmentResult[] + PositionUpdate  ──► Riverpod ──► highlight + auto-scroll
+AlignmentResult[] + FollowingSnapshot
+        ▼
+PracticeSessionEngine (local ValueNotifier) ──► highlight + auto-scroll
 ```
 
 Only semantically meaningful events cross the boundary to the UI: note matched, note
 incorrect, note missed, position changed, measure changed, practice completed. Microphone
-level is published at a much lower rate (≈10 Hz) for the input meter.
+level is published at a much lower rate (≈10 Hz) for the input meter. The practice engine
+is a local `ValueNotifier` because a take is ephemeral; Riverpod owns the database, score
+and instrument dependencies.
 
 ### Audio thread isolation
 
@@ -80,15 +84,24 @@ slow frame is skipped rather than queued, preventing unbounded latency growth. T
 follower is fed by note events, which are at most a few per second, so alignment never
 runs at frame rate.
 
+### Demo mode
+
+`ScoreDemoAudioCapture` implements the same `AudioCapture` interface and synthesises each
+score step as a sine-tone chord paced at the written tempo. The rest of the pipeline —
+detection, note tracking, following and evaluation — is unchanged, so the demo exercises
+the real code path on a simulator or desktop without a microphone.
+
 ## Key decisions
 
 ### Tempo-independent following
 
-The follower is an online beam search over score steps. Each hypothesis carries a step
-index, a tempo estimate (ms per beat) and a score. Detected note sets are matched against
-a forward window of expected steps, and the tempo estimate is an exponential moving
-average of observed inter-onset intervals. This handles playing slower or faster than the
-written tempo, repeated notes/sections, and stopping mid-piece without hard-coding BPM.
+The follower keeps one canonical position plus a tempo estimate (ms per beat). Each step
+(a note or chord) has an expected onset derived from the last matched onset and the
+current tempo estimate, so playing faster or slower than the written tempo does not lose
+the position. A small forward search lets the player skip a note or jump into the next
+phrase, and the tempo estimate is an exponential moving average of observed inter-onset
+intervals. This handles repeated notes/sections and stopping mid-piece without hard-coding
+BPM.
 
 ### Delayed missed-note decision
 
@@ -126,7 +139,9 @@ scores.)
 
 Drift/SQLite with a versioned schema. Tables: `scores`, `score_parts`, `score_notes`,
 `instruments`, `practice_sessions`, `practice_events`. Raw audio is not persisted by
-default. Score files live in the application documents directory.
+default. Score files live in the application documents directory. Practice sessions are
+written with their per-note events; the History tab streams the sessions and can delete a
+session without touching its score.
 
 ## Threading and performance budget
 
