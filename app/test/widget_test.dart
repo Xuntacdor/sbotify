@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sbotify/app.dart';
 import 'package:sbotify/src/data/database.dart';
+import 'package:sbotify/src/data/models/practice_session_record.dart';
 import 'package:sbotify/src/data/models/stored_score.dart';
 import 'package:sbotify/src/data/providers.dart';
 
@@ -19,6 +20,11 @@ Future<void> _pumpApp(
         databaseProvider.overrideWithValue(database),
         libraryScoresProvider.overrideWith(
           (ref) => Stream<List<StoredScore>>.value(scores),
+        ),
+        historyProvider.overrideWith(
+          (ref) => Stream<List<PracticeSessionRecord>>.value(
+            const <PracticeSessionRecord>[],
+          ),
         ),
       ],
       child: const SbotifyApp(),
